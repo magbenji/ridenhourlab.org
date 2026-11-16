@@ -2,6 +2,22 @@
 {
 "year": 2026,
 "type": "preprint",
+"authors": "Ridenhour, B. J.",
+"title": "Stability of equilibria in discrete-time modified-gradient systems and the multivariate breeder's equation",
+"venue": "arXiv",
+"details": "2611.14756 [math.DS]",
+"arxiv": "2611.14756",
+"url": "https://arxiv.org/abs/2611.14756",
+"code": {
+"repo": "https://github.com/magbenji/discrete-modified-gradient-lean",
+"archive_doi": "10.5281/zenodo.24118844",
+"name": "Stability of discrete-time modified-gradient systems and the multivariate breeder’s equation",
+"paper": "Ridenhour (2026), arXiv preprint"
+}
+},
+{
+"year": 2026,
+"type": "preprint",
 "authors": "Moxley, T. A. and B. J. Ridenhour",
 "title": "IQC: A novel criterion for assessing feature selection stability in high-dimensional analyses",
 "venue": "bioRxiv",
@@ -11,11 +27,11 @@
 },
 {
 "year": 2026,
-"type": "preprint",
+"type": "article",
 "authors": "Arroyo, J. P., A. C. Mustoe, K. R. Reveles, K. M. Brasky, D. Perry, L. Cervantes, A. Alvarez, C. Hinojosa, J. Greig, A. J. Hickmott, B. J. Ridenhour, K. R. Amato, M. L. Power, and C. N. Ross",
 "title": "An aging risk-factor scale: Biomarkers of renal disease and anemia are primary predictors of three-year survival in common marmosets (<i>Callithrix jacchus</i>)",
-"venue": "bioRxiv",
-"details": "(preprint)",
+"venue": "GeroScience",
+"details": "(in press)",
 "doi": "10.64898/2026.08.06.743332",
 "url": "https://doi.org/10.64898/2026.08.06.743332"
 },
@@ -77,7 +93,13 @@
 "venue": "Mathematical Biosciences and Engineering",
 "details": "22:1517–1550",
 "doi": "10.3934/mbe.2025056",
-"url": "https://doi.org/10.3934/mbe.2025056"
+"url": "https://doi.org/10.3934/mbe.2025056",
+"code": {
+"repo": "https://github.com/magbenji/sglv-resilience-lean",
+"archive_doi": "10.5281/zenodo.24293110",
+"name": "Resilience of a stochastic generalized Lotka–Volterra model",
+"paper": "Phan, Ridenhour & Remien (2025), <i>Mathematical Biosciences and Engineering</i>"
+}
 },
 {
 "year": 2025,
@@ -286,7 +308,13 @@
 "venue": "Journal of Biological Dynamics",
 "details": "12:39–50",
 "doi": "10.1080/17513758.2017.1400598",
-"url": "https://doi.org/10.1080/17513758.2017.1400598"
+"url": "https://doi.org/10.1080/17513758.2017.1400598",
+"code": {
+"repo": "https://github.com/magbenji/continuous-modified-gradient-lean",
+"archive_doi": "10.5281/zenodo.24232214",
+"name": "Stability of continuous-time modified-gradient systems",
+"paper": "Ridenhour & Ridenhour (2018), <i>Journal of Biological Dynamics</i>"
+}
 },
 {
 "year": 2017,
@@ -375,7 +403,7 @@
 "year": 2014,
 "type": "article",
 "authors": "Ridenhour, B. J., J. M. Kowalik, and D. K. Shay",
-"title": "Unraveling R<sub>0</sub>: Considerations for public health applications",
+"title": "Unravelling R<sub>0</sub>: Considerations for public health applications",
 "venue": "American Journal of Public Health",
 "details": "104:e32–e41",
 "doi": "10.2105/AJPH.2013.301704",

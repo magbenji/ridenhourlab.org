@@ -122,3 +122,13 @@ ul.plain li{margin:.25em 0}
 .pub .meta a.doi{margin-right:2px}
 .pub .altmetric-embed:empty{display:none}
 .pub .altmetric-embed img{vertical-align:middle}
+
+/* Lean proofs / code */
+.pub a.doi.code,.doi.code.static{border-color:var(--accent);color:var(--accent);font-weight:600}
+.doi.code.static{display:inline-block;font-size:.82rem;padding:1px 8px;border:1px solid var(--accent);border-radius:999px;white-space:nowrap}
+.code-card .kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600;margin:0 0 .3em}
+.code-card h3{font-size:1.05rem}
+.code-links{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px !important}
+.code-links .btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;max-width:100%;overflow-wrap:anywhere}
+.code-card p{font-size:.95rem}
+.code-links .archive{font-size:.85rem;color:var(--muted)}

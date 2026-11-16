@@ -15,7 +15,7 @@
     var words=term.split(/\s+/).filter(Boolean);
     var re=words.length?new RegExp('('+words.map(esc).join('|')+')','gi'):null;
     items.forEach(function(li){
-      var ok=(!type||li.dataset.type===type)&&words.every(function(w){return li._text.indexOf(w)>-1||li.dataset.year===w;});
+      var ok=(!type||li.dataset.type===type||(type==='code'&&li.dataset.code))&&words.every(function(w){return li._text.indexOf(w)>-1||li.dataset.year===w;});
       li.hidden=!ok; if(ok) n++;
       li._fields.forEach(function(el){
         el.innerHTML = (ok&&re) ? el._html.replace(/(^|>)([^<]+)(?=<|$)/g,function(m,a,b){return a+b.replace(re,'<mark>$1</mark>');}) : el._html;
@@ -26,6 +26,7 @@
     });
     c.textContent=n+(n===1?' publication':' publications');
   }
+  try{ if(/[?&]code=1/.test(location.search)) t.value='code'; }catch(e){}
   q.addEventListener('input',run); t.addEventListener('change',run);
   run();
 })();

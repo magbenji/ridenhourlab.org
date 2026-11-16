@@ -38,18 +38,44 @@ def pub_html(p):
                   else f'<span class="venue">{venue}</span>{details}.')
     link = ""
     if p.get("url"):
-        label = "DOI" if "doi.org/" in p["url"] else "Link"
+        label = "DOI" if "doi.org/" in p["url"] else "arXiv" if "arxiv.org/" in p["url"] else "Link"
         link = f'<a class="doi" href="{html.escape(p["url"])}">{label}</a>'
     badges = "".join(
         f'<span class="altmetric-embed" data-badge-type="4" data-badge-popover="right" '
         f'data-hide-no-mentions="true" data-doi="{html.escape(d)}"></span>'
         for d in (p.get("doi"), p.get("preprint_doi")) if d)
+    if p.get("arxiv"):
+        badges += (f'<span class="altmetric-embed" data-badge-type="4" data-badge-popover="right" '
+                   f'data-hide-no-mentions="true" data-arxiv-id="{html.escape(p["arxiv"])}"></span>')
+    code = ""
+    if p.get("code"):
+        code = (f'<a class="doi code" href="{html.escape(p["code"]["repo"])}" '
+                f'title="Machine-checked proofs (Lean 4) on GitHub">Lean proofs</a>')
     tag = {"chapter": '<span class="tag">Chapter</span>',
            "preprint": '<span class="tag">Preprint</span>'}.get(p["type"], "")
-    return (f'<li class="pub" data-type="{p["type"]}" data-year="{p["year"]}">'
+    code_attr = ' data-code="1"' if p.get("code") else ""
+    return (f'<li class="pub" data-type="{p["type"]}" data-year="{p["year"]}"{code_attr}>'
             f'<div class="title">{title}{tag}</div>'
             f'<div class="meta"><span class="authors">{authors}</span>{"" if p["authors"].endswith(".") else "."} {p["year"]}. '
-            f'{venue_html}{link}{badges}</div></li>')
+            f'{venue_html}{link}{code}{badges}</div></li>')
+
+
+def code_cards(pubs):
+    cards = []
+    for p in pubs:
+        c = p.get("code")
+        if not c:
+            continue
+        repo_name = c["repo"].rstrip("/").split("/")[-1]
+        cards.append(
+            f'<div class="card code-card"><p class="kicker">Lean 4 · Mathlib</p>'
+            f'<h3>{c["name"]}</h3>'
+            f'<p>Machine-checked proofs for {c["paper"]}.</p>'
+            f'<p class="code-links"><a class="btn" href="{html.escape(c["repo"])}">'
+            f'<svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+            f' {repo_name}</a>'
+            f'<a class="archive" href="https://doi.org/{html.escape(c["archive_doi"])}">Archived: doi:{c["archive_doi"]}</a></p></div>')
+    return '<div class="grid">\n' + "\n".join(cards) + "\n</div>"
 
 
 def pub_list(pubs):
@@ -113,6 +139,8 @@ def main():
         repl = {
             "RECENT_PUBS": pub_list(sorted(pubs, key=lambda p: -p["year"])[:5]),
             "ALL_PUBS": all_pubs(pubs),
+            "CODE_CARDS": code_cards(sorted(pubs, key=lambda p: -p["year"])),
+            "CODE_COUNT": str(sum(1 for p in pubs if p.get("code"))),
             "PUB_COUNT": str(len(pubs)),
             "COURSES": courses_html(teaching),
             "MENTORED": table(teaching["mentored"], [("Course", "code"), ("Title", "title"), ("Terms", "terms")]),
