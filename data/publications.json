@@ -10,7 +10,7 @@
 "url": "https://arxiv.org/abs/2611.14756",
 "code": {
 "repo": "https://github.com/magbenji/discrete-modified-gradient-lean",
-"archive_doi": "10.5281/zenodo.24118844",
+"archive_doi": "10.5281/zenodo.24118843",
 "name": "Stability of discrete-time modified-gradient systems and the multivariate breeder’s equation",
 "paper": "Ridenhour (2026), arXiv preprint"
 }
